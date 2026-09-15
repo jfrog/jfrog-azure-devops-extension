@@ -54,12 +54,12 @@ async function RunTaskCbk(cliPath) {
         tl.prependPath(path.dirname(cliPath));
     }
 
-    if (tl.getBoolInput('enablePackageAlias')) {
-        setUpPackageAlias(cliPath, requiredWorkDir);
-    }
-
     let cliCommandsList = tl.getInput('command', true).split('\n');
     try {
+        if (tl.getBoolInput('enablePackageAlias')) {
+            setUpPackageAlias(cliPath, requiredWorkDir);
+        }
+
         for (let cliCommand of cliCommandsList) {
             cliCommand = cliCommand.trim();
             if (!cliCommand.startsWith(utils.jfrogCliToolName + ' ')) {
