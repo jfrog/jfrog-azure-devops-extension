@@ -21,6 +21,7 @@ declare module '@jfrog/tasks-utils' {
     export const defaultJfrogCliVersion: string;
     export const fallbackCliVersion: string;
     export function fetchAzureOidcToken(serviceConnectionID: string): Promise<string>;
+    export function getUsernameFromAccessToken(accessToken: string): string | undefined;
 }
 
 /**
@@ -151,6 +152,33 @@ describe('Utils Unit Tests', (): void => {
                 jfrogUtils.parsePlatformUrlFromServiceUrl('https://artifactory.com/jfrog/artifactory'),
                 'https://artifactory.com/jfrog',
             );
+        });
+    });
+
+    describe('getUsernameFromAccessToken', (): void => {
+        const makeToken = (payload: object): string => {
+            const encode = (obj: object): string => Buffer.from(JSON.stringify(obj)).toString('base64url');
+            return encode({ alg: 'RS256' }) + '.' + encode(payload) + '.signature';
+        };
+
+        it('should extract the username from the token subject', (): void => {
+            assert.strictEqual(jfrogUtils.getUsernameFromAccessToken(makeToken({ sub: 'jfac@01abc/users/project-admin' })), 'project-admin');
+        });
+
+        it('should keep usernames that contain an email address', (): void => {
+            assert.strictEqual(jfrogUtils.getUsernameFromAccessToken(makeToken({ sub: 'jfac@01abc/users/jane@example.com' })), 'jane@example.com');
+        });
+
+        it('should return undefined when the subject is not a user', (): void => {
+            assert.strictEqual(jfrogUtils.getUsernameFromAccessToken(makeToken({ sub: 'jfac@01abc/groups/readers' })), undefined);
+        });
+
+        it('should return undefined when there is no subject', (): void => {
+            assert.strictEqual(jfrogUtils.getUsernameFromAccessToken(makeToken({})), undefined);
+        });
+
+        it('should return undefined for a token that is not a JWT', (): void => {
+            assert.strictEqual(jfrogUtils.getUsernameFromAccessToken('not-a-jwt'), undefined);
         });
     });
 

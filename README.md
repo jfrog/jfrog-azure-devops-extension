@@ -829,6 +829,9 @@ The task supports the *config install* , *add remote* , *create* and *upload* co
 In addition, it supports a *custom* option, allowing to configure the task to execute any conan command.
 The full documentation of Conan is available at the [conan website](https://docs.conan.io/en/latest/).
 
+> The *add remote* command can authenticate with an access token (including a project-scoped access token) configured in the
+> Artifactory service connection. The username is taken from the token.
+
 ![conan.png](images/conan-task.png)
 
 ```YAML
