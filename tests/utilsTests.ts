@@ -156,8 +156,8 @@ describe('Utils Unit Tests', (): void => {
     });
 
     describe('getUsernameFromAccessToken', (): void => {
-        const makeToken = (payload: object): string => {
-            const encode = (obj: object): string => Buffer.from(JSON.stringify(obj)).toString('base64url');
+        const makeToken: (payload: object) => string = (payload: object): string => {
+            const encode: (obj: object) => string = (obj: object): string => Buffer.from(JSON.stringify(obj)).toString('base64url');
             return encode({ alg: 'RS256' }) + '.' + encode(payload) + '.signature';
         };
 
