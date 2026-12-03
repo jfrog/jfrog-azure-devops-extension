@@ -12,7 +12,7 @@ const fileName = getCliExecutableName();
 const jfrogCliToolName = 'jf';
 const cliPackage = 'jfrog-cli-' + getArchitecture();
 const fallbackCliVersion = '2.99.0';
-let defaultJfrogCliVersion = '2.133.0';
+let defaultJfrogCliVersion = '2.136.0';
 
 /**
  * Executes an HTTP request with retry logic for 5xx errors.
@@ -145,7 +145,7 @@ const minSupportedStdinSecretCliVersion = '2.36.0';
 const minSupportedServerIdEnvCliVersion = '2.37.0';
 const minSupportedOidcCliVersion = '2.75.0';
 const minSupportedPackageAliasCliVersion = '2.100.0';
-const pluginVersion = '2.20.0';
+const pluginVersion = '2.21.0';
 const buildAgent = 'jfrog-azure-devops-extension';
 
 /**
