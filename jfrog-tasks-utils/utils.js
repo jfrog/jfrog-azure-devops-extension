@@ -209,6 +209,7 @@ module.exports = {
     taskDefaultCleanup: taskDefaultCleanup,
     writeSpecContentToSpecPath: writeSpecContentToSpecPath,
     stripTrailingSlash: stripTrailingSlash,
+    getUsernameFromAccessToken: getUsernameFromAccessToken,
     determineCliWorkDir: determineCliWorkDir,
     createBuildToolConfigFile: createBuildToolConfigFile,
     assembleUniqueServerId: assembleUniqueServerId,
@@ -1320,6 +1321,22 @@ function isWindows() {
 
 function isToolExists(toolName) {
     return !!tl.which(toolName, false);
+}
+
+/**
+ * Extracts the username from a JFrog access token (JWT).
+ * The token subject has the form '<service-id>/users/<username>'.
+ * @param {string} accessToken - The access token.
+ * @returns {string|undefined} The username, or undefined if it cannot be determined.
+ */
+function getUsernameFromAccessToken(accessToken) {
+    try {
+        const payload = JSON.parse(Buffer.from(accessToken.split('.')[1], 'base64url').toString());
+        const match = /\/users\/(.+)$/.exec(payload.sub || '');
+        return match ? match[1] : undefined;
+    } catch (e) {
+        return undefined;
+    }
 }
 
 function stripTrailingSlash(str) {
