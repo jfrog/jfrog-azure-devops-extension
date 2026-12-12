@@ -145,7 +145,7 @@ const minSupportedStdinSecretCliVersion = '2.36.0';
 const minSupportedServerIdEnvCliVersion = '2.37.0';
 const minSupportedOidcCliVersion = '2.75.0';
 const minSupportedPackageAliasCliVersion = '2.100.0';
-const pluginVersion = '2.20.0';
+const pluginVersion = '2.21.0';
 const buildAgent = 'jfrog-azure-devops-extension';
 
 /**
