@@ -75,13 +75,14 @@ function handleAddRemoteCommand() {
     let purgeExistingRemotes = tl.getBoolInput('purgeExistingRemotes', true);
 
     if (artifactoryAccessToken) {
-        // Access token is not supported.
-        console.error(
-            'Access Token is not supported for authentication with Artifactory, please configure Artifactory service connection' +
-                ' to work with basic authentication.',
-        );
-        setTaskResult(false);
-        return;
+        // Artifactory accepts an access token as the password, together with the token's username.
+        artifactoryUser = utils.getUsernameFromAccessToken(artifactoryAccessToken) || artifactoryUser;
+        if (!artifactoryUser) {
+            console.error('Failed to determine the username of the access token configured in the Artifactory service connection.');
+            setTaskResult(false);
+            return;
+        }
+        artifactoryPassword = artifactoryAccessToken;
     }
 
     let conanArguments = ['remote', 'add', remoteName, utils.stripTrailingSlash(artifactoryUrl) + '/api/conan/' + conanRepo, '--insert', '--force'];
