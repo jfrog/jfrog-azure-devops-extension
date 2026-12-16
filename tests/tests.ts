@@ -1,4 +1,3 @@
-/// <reference types="./node_modules/node-tunnel/typings/basic-auth-parser" />
 import * as adoMockTest from 'azure-pipelines-task-lib/mock-test';
 import * as fs from 'fs-extra';
 import * as jfrogUtils from '@jfrog/tasks-utils';
