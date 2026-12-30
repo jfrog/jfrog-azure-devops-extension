@@ -26,7 +26,7 @@ async function RunTaskCbk(cliPath) {
     try {
         // Echo both streams so the vulnerability table stays in the task log, and keep the text
         // so a printed report URL can be saved even when the CLI exits non-zero.
-        console.log('Executing JFrog CLI Command:\n' + cliCommand);
+        console.log('Executing JFrog CLI Command:\n' + utils.maskSecrets(cliCommand));
         let scanOutput = await scanReport.captureCliCommand(cliCommand, process.cwd());
         scanReport.recordScanReport(scanOutput, workDir);
     } catch (ex) {

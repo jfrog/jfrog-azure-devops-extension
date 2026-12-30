@@ -90,7 +90,8 @@ function captureCliCommand(cliCommand, runningDir) {
         });
         child.on('close', (status, signal) => {
             if (signal || status) {
-                const error = new Error(signal ? 'Command ended by signal ' + signal : output || 'Command failed');
+                // Keep the message short: the output is already in the task log and stays on capturedOutput.
+                const error = new Error(signal ? 'JFrog CLI command was ended by signal ' + signal : 'JFrog CLI command exited with code ' + status);
                 finish(error);
                 return;
             }

@@ -108,6 +108,8 @@ describe('Build scan report link', function () {
         } catch (ex) {
             const output = ex && ex.capturedOutput ? ex.capturedOutput : '';
             assert.strictEqual(scanReport.extractScanReportUrl(output), 'https://example.test/fail');
+            // The failure message stays short; the output is not repeated in it.
+            assert.strictEqual(ex.message, 'JFrog CLI command exited with code 3');
         }
     });
 
@@ -122,6 +124,7 @@ describe('Build scan report link', function () {
             thrown = ex;
         }
         assert.ok(thrown, 'expected the command to fail');
+        assert.strictEqual(thrown.message, 'JFrog CLI command was ended by signal SIGTERM');
         const output = thrown.capturedOutput ? thrown.capturedOutput : '';
         assert.strictEqual(scanReport.extractScanReportUrl(output), 'https://example.test/sig');
     });
