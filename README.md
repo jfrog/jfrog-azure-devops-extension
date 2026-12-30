@@ -394,7 +394,7 @@ A sample configuration would look like this:
 
 ![oidc-service-connection.png](images/oidc-service-connection.png)
 
-Now this Service Connection can be used for any of JFrog tasks as normal, authenticating with a temporary access token each time the pipeline runs.
+Now this Service Connection can be used for the JFrog tasks that use this connection type as normal, authenticating with a temporary access token each time the pipeline runs. Repeat this setup for each connection type you plan to use (see [JFrog Service Connections](#configuring-the-service-connections)).
 
 > 💡 **Tip**  
 > The extension automatically exports the authenticated user and access token
