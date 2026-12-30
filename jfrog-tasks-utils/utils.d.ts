@@ -68,6 +68,7 @@ declare module '@jfrog/tasks-utils' {
     export function isOidcConnection(serviceConnection: string): boolean;
     export function resolvePlatformUrl(service: string): string;
     export function stripTrailingSlash(str: string): string;
+    export function getUsernameFromAccessToken(accessToken: string): string | undefined;
     export function writeSpecContentToSpecPath(specSource: string, specPath: string): void;
     export function addCommonGenericParams(cliCommand: string, specPath: string): string;
     export function isServerIdEnvSupported(): boolean;
